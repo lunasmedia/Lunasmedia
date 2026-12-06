@@ -274,6 +274,11 @@ img {
     transition: none;
 }
 
+/* Keeps the subject's head in frame when the photo is cropped */
+.hero-carousel .hero-image--top {
+    object-position: center top;
+}
+
 /* Prisca photo: zoomed out so the whole portrait shows, sitting on the
    photo's own near-black backdrop. On portrait screens (phones) it fills a
    shorter band near the top, which shows more of the photo than a
