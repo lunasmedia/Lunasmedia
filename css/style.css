@@ -255,13 +255,23 @@ img {
     object-position: center 12%;
 }
 
+/* Push transition: the next image slides in from the right while the
+   current one slides out to the left (reversed when going back). */
 .hero-carousel .hero-image {
-    opacity: 0;
-    transition: opacity 1.2s ease-in-out;
+    transform: translateX(100%);
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .hero-carousel .hero-image.is-active {
-    opacity: 1;
+    transform: translateX(0);
+}
+
+.hero-carousel .hero-image.is-left {
+    transform: translateX(-100%);
+}
+
+.hero-carousel .hero-image.no-transition {
+    transition: none;
 }
 
 /* Prisca photo: zoomed out so the whole portrait shows, sitting on the

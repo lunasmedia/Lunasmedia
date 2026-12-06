@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(style);
 });
 
-// Hero image carousel: cross-fades between hero images every 6 seconds
+// Hero image carousel: pushes to the next hero image every 6 seconds
 document.addEventListener('DOMContentLoaded', function() {
     const slides = document.querySelectorAll('.hero-carousel .hero-image');
     const dots = document.querySelectorAll('.hero-dot');
@@ -157,19 +157,34 @@ document.addEventListener('DOMContentLoaded', function() {
     let current = 0;
     let timer = null;
 
-    function show(index) {
-        slides[current].classList.remove('is-active');
+    function show(index, forward) {
+        const next = (index + slides.length) % slides.length;
+        if (next === current) return;
+        const outgoing = slides[current];
+        const incoming = slides[next];
+
+        // Place the incoming slide on the side it enters from, without animating
+        incoming.classList.add('no-transition');
+        incoming.classList.toggle('is-left', !forward);
+        void incoming.offsetWidth; // apply the starting position before animating
+        incoming.classList.remove('no-transition');
+
+        // Push: outgoing leaves on the opposite side, incoming slides into view
+        outgoing.classList.remove('is-active');
+        outgoing.classList.toggle('is-left', forward);
+        incoming.classList.remove('is-left');
+        incoming.classList.add('is-active');
+
         dots[current] && dots[current].classList.remove('is-active');
         dots[current] && dots[current].removeAttribute('aria-current');
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add('is-active');
+        current = next;
         dots[current] && dots[current].classList.add('is-active');
         dots[current] && dots[current].setAttribute('aria-current', 'true');
     }
 
     function start() {
         if (reduceMotion || timer) return;
-        timer = setInterval(function() { show(current + 1); }, interval);
+        timer = setInterval(function() { show(current + 1, true); }, interval);
     }
 
     function stop() {
@@ -179,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     dots.forEach(function(dot, i) {
         dot.addEventListener('click', function() {
-            show(i);
+            show(i, i > current);
             stop();
             start();
         });
