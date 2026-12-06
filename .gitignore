@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+._*
+
+# Full-size / raw photos: kept on this computer only, not published to the site.
+# Put web-sized copies (about 3200px wide, under ~1MB) in images/ instead.
+*.CR3
+*.cr3
+images/IMG_*.JPG
+images/heroimages/
+images/originals/
+images/prisca.jpg
