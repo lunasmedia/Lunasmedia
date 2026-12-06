@@ -146,4 +146,48 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(style);
 });
 
+// Hero image carousel: cross-fades between hero images every 6 seconds
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.hero-carousel .hero-image');
+    const dots = document.querySelectorAll('.hero-dot');
+    if (slides.length < 2) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const interval = 6000;
+    let current = 0;
+    let timer = null;
+
+    function show(index) {
+        slides[current].classList.remove('is-active');
+        dots[current] && dots[current].classList.remove('is-active');
+        dots[current] && dots[current].removeAttribute('aria-current');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('is-active');
+        dots[current] && dots[current].classList.add('is-active');
+        dots[current] && dots[current].setAttribute('aria-current', 'true');
+    }
+
+    function start() {
+        if (reduceMotion || timer) return;
+        timer = setInterval(function() { show(current + 1); }, interval);
+    }
+
+    function stop() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    dots.forEach(function(dot, i) {
+        dot.addEventListener('click', function() {
+            show(i);
+            stop();
+            start();
+        });
+    });
+
+    document.addEventListener('visibilitychange', function() {
+        document.hidden ? stop() : start();
+    });
+
+    start();
+});

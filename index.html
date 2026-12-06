@@ -59,9 +59,14 @@
     <main id="main-content">
         <!-- Hero Section -->
         <section class="hero-section">
-            <div class="hero-background">
-                <img src="images/prisca-hero.jpg" alt="Portrait of Prisca in a brown fur coat against a black background" class="hero-image">
+            <div class="hero-background hero-carousel">
+                <img src="images/prisca-hero.jpg" alt="Portrait of Prisca in a brown fur coat against a black background" class="hero-image is-active">
+                <img src="images/home-hero.jpg" alt="Fashion model portrait" class="hero-image">
                 <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-dots" role="group" aria-label="Choose hero image">
+                <button class="hero-dot is-active" aria-label="Show image 1" aria-current="true"></button>
+                <button class="hero-dot" aria-label="Show image 2"></button>
             </div>
             <div class="hero-title-container">
                 <h1 class="hero-title">Visual Authority Through A Lense</h1>
