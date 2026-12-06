@@ -264,6 +264,33 @@ img {
     opacity: 1;
 }
 
+/* Prisca photo: zoomed out so the whole portrait shows, sitting on the
+   photo's own near-black backdrop. On portrait screens (phones) it fills a
+   shorter band near the top, which shows more of the photo than a
+   full-height crop would. */
+.hero-carousel {
+    background-color: #080808;
+}
+
+@media (min-aspect-ratio: 1/1) {
+    .hero-carousel .hero-image--zoomed-out {
+        top: 12%;
+        height: 88%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .hero-carousel .hero-image--zoomed-out {
+        top: 8%;
+        height: 62%;
+        object-position: center;
+        -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+    }
+}
+
 .hero-dots {
     position: absolute;
     bottom: 40px;
